@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Transaction Admin Dashboard
 
-## Getting Started
+A production-style hybrid admin dashboard built with Next.js (App Router), TypeScript, and Tailwind CSS.
 
-First, run the development server:
+This project simulates a financial transaction management system with authentication, statistics overview, filtering, and pagination.  
+Designed with a feature-based architecture to reflect real-world scalable frontend applications.
 
-```bash
+---
+
+## 🚀 Live Demo
+
+https://your-vercel-link.vercel.app
+
+---
+
+## 📌 Features
+
+- 🔐 Authentication (Fake JWT flow)
+- 🛡 Route Protection (Dashboard guarded)
+- 📊 Dynamic Stats Overview
+- 📋 Transaction Table
+- 🔎 Search & Status Filtering
+- 📄 Client-side Pagination (10 per page)
+- ⚡ Loading & Empty States
+- 🎨 Clean & Responsive Admin UI
+
+---
+
+## 🧠 Architecture Overview
+
+The project follows a **feature-based architecture** to maintain separation of concerns and scalability.
+
+app/ → Routing & Layout structure (App Router)
+features/ → Domain logic (auth, transactions)
+components/ → Shared UI & layout components
+lib/ → Axios instance & utility helpers
+data/ → Mock transaction dataset
+
+### Why Feature-Based?
+
+- Clear domain separation
+- Scalable as new modules grow
+- Keeps UI and business logic isolated
+- Reflects production-ready structure
+
+## 🔐 Authentication Flow
+
+- Login form with validation
+- Fake JWT generated upon login
+- Token stored in `localStorage`
+- Axios interceptor attaches token to requests
+- Dashboard routes protected via layout guard
+- Logout clears session
+
+This simulates a real-world authentication workflow while keeping the project frontend-focused.
+
+## 📊 Transaction System
+
+Each transaction follows this model:
+
+```ts
+type Transaction = {
+  id: string
+  referenceNumber: string
+  user: string
+  amount: number
+  type: "credit" | "debit"
+  status: "success" | "pending" | "failed"
+  createdAt: string
+}
+Dashboard Capabilities
+
+Total Revenue calculation
+
+Success Rate calculation
+
+Pending transaction count
+
+Client-side filtering
+
+Paginated table view
+
+🛠 Tech Stack
+
+Next.js 16 (App Router)
+
+TypeScript
+
+Tailwind CSS
+
+Axios
+
+Local API Routes
+
+💡 Future Improvements
+
+Server-side pagination
+
+Real authentication integration
+
+Role-based access control
+
+CSV export functionality
+
+Dark mode support
+
+⚙️ Local Development
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+Open http://localhost:3000
+
+📄 Author
+
+Shela Amanda Putri
+Frontend Engineer – Jakarta, Indonesia
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
